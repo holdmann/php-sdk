@@ -34,12 +34,12 @@ class CustomerHelper extends AbstractMindboxHelper
      *
      * @return \Mindbox\Clients\AbstractMindboxClient
      */
-    public function authorize(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true)
+
+    public function authorize(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true, $isSync = false)
     {
         $operation = $this->createOperation();
         $operation->setCustomer($customer);
-
-        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], false, $addDeviceUUID);
+        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], $isSync, $addDeviceUUID);
     }
 
     /**
@@ -95,14 +95,12 @@ class CustomerHelper extends AbstractMindboxHelper
      *
      * @return \Mindbox\Clients\AbstractMindboxClient
      */
-    public function register(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true)
+    public function register(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true, $isSync = true)
     {
         $operation = $this->createOperation();
         $operation->setCustomer($customer);
-
         $this->client->setResponseType(MindboxCustomerIdentityResponse::class);
-
-        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], true, $addDeviceUUID);
+        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], $isSync, $addDeviceUUID);
     }
 
     /**
@@ -116,14 +114,12 @@ class CustomerHelper extends AbstractMindboxHelper
      *
      * @return \Mindbox\Clients\AbstractMindboxClient
      */
-    public function edit(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true)
+    public function edit(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true, $isSync = true)
     {
         $operation = $this->createOperation();
         $operation->setCustomer($customer);
-
         $this->client->setResponseType(MindboxCustomerIdentityResponse::class);
-
-        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], true, $addDeviceUUID);
+        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], $isSync, $addDeviceUUID);
     }
 
     /**
@@ -192,6 +188,24 @@ class CustomerHelper extends AbstractMindboxHelper
         $this->client->setResponseType(MindboxMergeCustomersResponse::class);
 
         return $this->client->prepareRequest('POST', $operationName, $customersToMerge, '', [], true, $addDeviceUUID);
+    }
+
+    /**
+     * Выполняет вызов стандартной операции Website.CheckCustomer:
+     *
+     * @see https://developers.mindbox.ru/docs/получение-данных-потребителя
+     *
+     * @param CustomerRequestDTO $customer      Объект, содержащий данные потребителя для запроса.
+     * @param string             $operationName Название операции.
+     * @param bool               $addDeviceUUID Флаг, сообщающий о необходимости передать в запросе DeviceUUID.
+     *
+     * @return \Mindbox\Clients\AbstractMindboxClient
+     */
+    public function CheckCustomer(CustomerRequestDTO $customer, $operationName, $addDeviceUUID = true) {
+        $operation = $this->createOperation();
+        $operation->setCustomer($customer);
+        $this->client->setResponseType(MindboxCustomerResponse::class);
+        return $this->client->prepareRequest('POST', $operationName, $operation, '', [], true, $addDeviceUUID);
     }
 
     /**

@@ -124,4 +124,12 @@ class OrderRequestDTO extends OrderDTO
     {
         $this->setField('deliveryCost', $deliveryCost);
     }
+
+    /**
+     * @param mixed $order
+     */
+    public function setOrder($order)
+    {
+        $this->setField('order', $order);
+    }
 }
