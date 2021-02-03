@@ -284,7 +284,12 @@ abstract class AbstractMindboxClient
                 $this->logger->error($message, $context);
                 $body = $context['response']['body'];
                 $arBody  = json_decode($body, true);
-                throw new \Mindbox\Exceptions\MindboxBadRequestException(substr($arBody['errorMessage'], strpos($arBody['errorMessage'], ":") + 1));
+                if ($arBody) {
+                    $message = substr($arBody['errorMessage'], strpos($arBody['errorMessage'], ":") + 1);
+                } else {
+                    $message = 'Bad request';
+                }
+                throw new \Mindbox\Exceptions\MindboxBadRequestException($message);
             case 409:
                 $this->logger->error($message, $context);
                 throw new \Mindbox\Exceptions\MindboxConflictException('Conflict');
@@ -348,6 +353,17 @@ abstract class AbstractMindboxClient
     {
         $request = $response->getRequest();
 
+        $request_uri = '';
+        if (!empty($_SERVER['REQUEST_URI'])) {
+            $request_uri = $_SERVER['REQUEST_URI'];
+        }
+
+        $http_referer = '';
+        if (!empty($_SERVER['HTTP_REFERER'])) {
+            $http_referer = $_SERVER['HTTP_REFERER'];
+        }
+
+
         return [
             'request'  => [
                 'url'     => $request->getUrl(),
@@ -360,6 +376,8 @@ abstract class AbstractMindboxClient
                 'headers'  => $response->getHeaders(),
                 'body'     => $response->getRawBody(),
             ],
+            'request_uri'    =>  $request_uri,
+            'http_referer'  =>  $http_referer,
         ];
     }
 
