@@ -124,6 +124,22 @@ class CustomerRequestDTO extends CustomerIdentityRequestDTO
     {
         $this->setField('birthDate', $birthDate);
     }
+    
+    /**
+     * @param mixed $skipass
+     */
+    public function setSkiPass($skipass)
+    {
+        $this->setCustomField('skipass', $skipass);
+    }
+
+    /**
+     * @param mixed $sex
+     */
+    public function setSex($sex)
+    {
+        $this->setField('sex', $sex);
+    }
 
     /**
      * @return string
