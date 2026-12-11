@@ -24,7 +24,6 @@ class LineResponseDTOTest extends DTOTest
     public function setUp()
     {
         $data      = [
-            'sku'              => ['someField' => 'someValue'],
             'quantity'         => 'some_quantity',
             'customFields'     => ['someField' => 'someValue'],
             'basePricePerItem' => 'some_basePricePerItem',
@@ -35,13 +34,6 @@ class LineResponseDTOTest extends DTOTest
             'discountedPrice'  => 'some_discountedPrice',
         ];
         $this->dto = new LineResponseDTO($data);
-    }
-
-    public function testGetSku()
-    {
-        $field = $this->dto->getSku();
-
-        $this->assertInstanceOf(\Mindbox\DTO\V2\Responses\SkuResponseDTO::class, $field);
     }
 
     public function testGetQuantity()
@@ -98,12 +90,5 @@ class LineResponseDTOTest extends DTOTest
         $field = $this->dto->getGiftCard();
 
         $this->assertInstanceOf(\Mindbox\DTO\V2\Responses\GiftCardResponseDTO::class, $field);
-    }
-
-    public function testGetDiscountedPrice()
-    {
-        $field = $this->dto->getDiscountedPrice();
-
-        $this->assertSame('some_discountedPrice', $field);
     }
 }

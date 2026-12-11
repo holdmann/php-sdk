@@ -102,7 +102,7 @@ class Mindbox
      *
      * @param array $config Массив, содержащий конфигурацию.
      */
-    protected function setConfig(array $config)
+    private function setConfig(array $config)
     {
         $this->config = array_merge($this->getDefaultConfig(), $config);
     }
@@ -201,7 +201,7 @@ class Mindbox
     public function order()
     {
         if (!isset($this->order)) {
-            $this->order = new OrderHelper($this->clientV2);
+            $this->order = new OrderHelper($this->client);
         }
 
         return $this->order;

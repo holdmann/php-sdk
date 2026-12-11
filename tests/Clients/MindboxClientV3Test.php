@@ -3,6 +3,7 @@
 namespace Mindbox\Tests\Clients;
 
 use Mindbox\Clients\MindboxClientV3;
+use Mindbox\Options;
 
 /**
  * Class MindboxClientV3Test
@@ -38,6 +39,8 @@ class MindboxClientV3Test extends AbstractMindboxClientTest
                         'Content-Type'  => 'application/json',
                         'Authorization' => 'Mindbox secretKey="' . $this->secret . '"',
                         'X-Customer-IP' => '',
+                        'Mindbox-Integration' => 'PhpSDK',
+                        'Mindbox-Integration-Version' => '1.0'
                     ],
                 ],
             ],
@@ -60,6 +63,8 @@ class MindboxClientV3Test extends AbstractMindboxClientTest
                         'Content-Type'  => 'application/json',
                         'Authorization' => 'Mindbox secretKey="' . $this->secret . '"',
                         'X-Customer-IP' => '',
+                        'Mindbox-Integration' => 'PhpSDK',
+                        'Mindbox-Integration-Version' => '1.0'
                     ],
                 ],
             ],
@@ -82,6 +87,8 @@ class MindboxClientV3Test extends AbstractMindboxClientTest
                         'Accept'        => 'application/json',
                         'Content-Type'  => 'application/json',
                         'Authorization' => 'Mindbox secretKey="' . $this->secret . '"',
+                        'Mindbox-Integration' => 'PhpSDK',
+                        'Mindbox-Integration-Version' => '1.0'
                     ],
                 ],
             ],

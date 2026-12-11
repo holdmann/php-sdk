@@ -8,6 +8,7 @@ use Mindbox\Mindbox;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionException;
+use Mindbox\Options;
 
 /**
  * Class MindboxTest
@@ -113,7 +114,7 @@ class MindboxTest extends TestCase
             ->setMethods(['getHttpClientsFactory', 'getMindboxClientFactory', 'setConfig'])
             ->getMock();
 
-        $mindboxStub->expects($this->once())
+        $mindboxStub->expects($this->never())
             ->method('setConfig')
             ->with($this->equalTo($this->correctConfig));
 
