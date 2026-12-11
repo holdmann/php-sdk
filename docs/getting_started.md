@@ -6,7 +6,7 @@
 
 ## Системные зависимости
 
-* PHP версии 5.6 или выше
+* PHP версии 7.3 или выше
 * [psr/log](https://github.com/php-fig/log)
 * [ext-json](http://php.net/manual/ru/json.installation.php)
 * [ext-simplexml](http://php.net/manual/ru/simplexml.installation.php)
@@ -24,6 +24,14 @@ Mindbox PHP SDK можно установить с помощью менедже
 ```sh
 composer require mindbox/sdk
 ```
+
+Для установки Mindbox PHP SDK в проекты, которые работают на PHP версии >=5.6 и < 7.3 необходимо использовать версию 1.0.7. Для этого выполнить следующую команду:
+
+```sh
+composer require "mindbox/sdk:^1.0.7"
+
+```
+
 После выполнения данной команды, composer загрузит последнюю версию SDK и поместит её в директорию /vendor/.
 
 Убедитесь, что в начале вашего скрипта подключен автозагрузчик классов Composer:
@@ -58,15 +66,13 @@ require_once __DIR__ . '/path/to/mindboxSDK/vendor/autoload.php';
 Пример инициализации SDK:
 
 ```php
-require_once __DIR__ . '{путь/до/автозагрузчика}';
-
-$logger = new \Mindbox\Loggers\MindboxFileLogger('{путь/к/директории/в/которую/будут/записаны/логи}');
+$logger = new \Mindbox\Loggers\MindboxFileLogger('{logsDir}');
 
 $mindbox = new \Mindbox\Mindbox([
-    'endpointId'   => '{endpointId}',
-    'secretKey'    => '{secretKey}',
-    'domain'       => '{domain}',
-    //'timeout'    => '{timeout}',
+    'endpointId' => '{endpointId}',
+    'secretKey' => '{secretKey}',
+    'domainZone' => '{domainZone}',
+    //'timeout' => '{timeout}',
     //'httpClient' => '{httpClient}',
 ], $logger);
 ```
@@ -96,14 +102,13 @@ $mindbox = new \Mindbox\Mindbox([
 Простой пример отправки запроса авторизации потребителя к Mindbox с использованием хелпера:
 
 ```php
-require_once __DIR__ . '{путь/до/автозагрузчика}';
 
 $logger = new \Mindbox\Loggers\MindboxFileLogger('{logsDir}');
 
 $mindbox = new \Mindbox\Mindbox([
-    'endpointId'   => '{endpointId}',
-    'secretKey'    => '{secretKey}',
-    'domain'       => '{domain}',
+    'endpointId' => '{endpointId}',
+    'secretKey' => '{secretKey}',
+    'domainZone' => '{domain}',
 ], $logger);
 
 $customer = new \Mindbox\DTO\V3\Requests\CustomerRequestDTO();
@@ -115,13 +120,11 @@ try {
     $response = $mindbox->customer()
             ->authorize($customer, 'Website.AuthorizeCustomer')
             ->sendRequest();
+    $requestBody = $response->getRequest()->getBody();
+    $responseBody = $response->getBody();
 } catch (\Mindbox\Exceptions\MindboxClientException $e) {
     echo $e->getMessage();
-    return;
 }
-
-var_dump($response->getRequest()->getBody());
-var_dump($response->getBody());
 ```
 
 ### Универсальные методы для отправки произвольных запросов
@@ -129,14 +132,12 @@ var_dump($response->getBody());
 Запросы, для которых не реализованы хелперы, можно выполнить с помощью универсальных методов:
 
 ```php
-require_once __DIR__ . '{путь/до/автозагрузчика}';
-
 $logger = new \Mindbox\Loggers\MindboxFileLogger('{logsDir}');
 
 $mindbox = new \Mindbox\Mindbox([
-    'endpointId'   => '{endpointId}',
-    'secretKey'    => '{secretKey}',
-    'domain'       => '{domain}',
+    'endpointId' => '{endpointId}',
+    'secretKey' => '{secretKey}',
+    'domainZone' => '{domainZone}',
 ], $logger);
 
 $operation = new \Mindbox\DTO\V3\OperationDTO();
@@ -152,11 +153,9 @@ try {
     $response = $mindbox->getClientV3()
             ->prepareRequest('POST', 'Website.AuthorizeCustomer', $operation, '', [], false)
             ->sendRequest();
+    $requestBody = $response->getRequest()->getBody();
+    $responseBody = $response->getBody();
 } catch (\Mindbox\Exceptions\MindboxClientException $e) {
     echo $e->getMessage();
-    return;
 }
-
-var_dump($response->getRequest()->getBody());
-var_dump($response->getBody());
 ```
